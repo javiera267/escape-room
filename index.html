@@ -15,13 +15,13 @@
             height: 100vh;
             margin: 0;
             overflow: hidden;
+            text-align: center;
         }
         .login-box {
             border: 2px solid #00ffcc;
             padding: 30px;
             box-shadow: 0 0 20px #00ffcc;
             background: rgba(20, 22, 33, 0.9);
-            text-align: center;
             max-width: 400px;
             width: 90%;
         }
@@ -94,7 +94,16 @@
         </div>
         
         <p style="color: #fff; font-size: 14px; margin-top: 15px;">
-            <i>Cargando cinemática... Recuerda: "Me hiciste ser mejor, me queda agradecer".</i>
+            <i>"Me hiciste ser mejor, me queda agradecer."</i>
+        </p>
+
+        <button onclick="finalizar()" style="background: #ff007f; color: #fff; margin-top: 20px;">APAGAR SISTEMA</button>
+    </div>
+
+    <div class="login-box hidden" id="pantalla-final">
+        <h2 style="color: #00ffcc;">SISTEMA APAGADO</h2>
+        <p style="color: #fff; font-size: 18px; margin-top: 20px;">
+            "La conexión digital ha terminado, pero la verdadera aventura empieza afuera. ¿Listo para lo que sigue?"
         </p>
     </div>
 
@@ -111,12 +120,12 @@
             const input = document.getElementById('access-code').value.trim().toUpperCase();
             const error = document.getElementById('error-msg');
             
-            // Verificación del código SPAWN 
+            // Código: SPAWN
             if (btoa(input) === "U1BBV04=") {
                 document.getElementById('auth-gate').classList.add('hidden');
                 document.getElementById('content-hub').classList.remove('hidden');
                 
-                // Carga del video de Milo J
+                // Video de Milo J
                 document.getElementById('promo-video').src = "https://www.youtube.com/embed/MldGX_mbS-o?autoplay=1";
                 
                 setTimeout(() => {
@@ -127,6 +136,11 @@
             } else {
                 error.innerText = "ERROR: Código de acceso no válido en este sector.";
             }
+        }
+
+        function finalizar() {
+            document.getElementById('content-hub').classList.add('hidden');
+            document.getElementById('pantalla-final').classList.remove('hidden');
         }
     </script>
 </body>
