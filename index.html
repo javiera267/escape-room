@@ -52,7 +52,6 @@
         }
         .hidden { display: none; }
         
-        /* Estilo Logro estilo Xbox/Steam */
         .achievement {
             position: fixed;
             top: 20px;
@@ -68,10 +67,7 @@
             transition: right 0.5s ease-in-out;
         }
         .achievement.show { right: 20px; }
-        .achievement-icon {
-            font-size: 30px;
-            margin-right: 15px;
-        }
+        .achievement-icon { font-size: 30px; margin-right: 15px; }
         .video-container iframe {
             width: 100%;
             height: 250px;
@@ -97,6 +93,7 @@
         <div class="video-container">
             <iframe id="promo-video" src="" frameborder="0" allowfullscreen></iframe>
         </div>
+        
         <p style="color: #fff; font-size: 14px; margin-top: 15px;">
             <i>Pista física: "Es hora de romper el primer sello. Busca el Pergamino del Lacre Rojo".</i>
         </p>
@@ -115,19 +112,17 @@
             const input = document.getElementById('access-code').value.trim().toUpperCase();
             const error = document.getElementById('error-msg');
             
-            // Ofuscación básica con btoa (btoa("SPAWN") = "U1BBV04=")
+            // Verificación del código SPAWN (ofuscado)
             if (btoa(input) === "U1BBV04=") {
                 document.getElementById('auth-gate').classList.add('hidden');
                 document.getElementById('content-hub').classList.remove('hidden');
                 
-                // Carga el video solo si se autentica (pon tu link de YouTube embebido aquí)
-                document.getElementById('promo-video').src = "https://www.youtube.com/embed/TU_ID_DE_VIDEO_OCULTO?autoplay=1";
+                // Video cargado con el ID correcto
+                document.getElementById('promo-video').src = "https://www.youtube.com/embed/MldGX_mbS-o?autoplay=1";
                 
-                // Dispara el pop-up del logro
                 setTimeout(() => {
                     const pop = document.getElementById('achievement-pop');
                     pop.classList.add('show');
-                    // Ocultar después de 4 segundos
                     setTimeout(() => pop.classList.remove('show'), 4000);
                 }, 1000);
             } else {
