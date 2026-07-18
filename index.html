@@ -89,13 +89,12 @@
 
     <div class="login-box hidden" id="content-hub">
         <h2>¡CONEXIÓN ESTABLECIDA!</h2>
-        <p>Cargando cinemática de introducción...</p>
         <div class="video-container">
             <iframe id="promo-video" src="" frameborder="0" allowfullscreen></iframe>
         </div>
         
         <p style="color: #fff; font-size: 14px; margin-top: 15px;">
-            <i>Pista física: "Es hora de romper el primer sello. Busca el Pergamino del Lacre Rojo".</i>
+            <i>Cargando cinemática... Recuerda: "Me hiciste ser mejor, me queda agradecer".</i>
         </p>
     </div>
 
@@ -112,12 +111,12 @@
             const input = document.getElementById('access-code').value.trim().toUpperCase();
             const error = document.getElementById('error-msg');
             
-            // Verificación del código SPAWN (ofuscado)
+            // Verificación del código SPAWN 
             if (btoa(input) === "U1BBV04=") {
                 document.getElementById('auth-gate').classList.add('hidden');
                 document.getElementById('content-hub').classList.remove('hidden');
                 
-                // Video cargado con el ID correcto
+                // Carga del video de Milo J
                 document.getElementById('promo-video').src = "https://www.youtube.com/embed/MldGX_mbS-o?autoplay=1";
                 
                 setTimeout(() => {
