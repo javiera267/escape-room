@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SUITE DE PRUEBAS - VALIDACIÓN DE SOFTWARE</title>
+    <style>
+        body {
+            background-color: #1a1a24;
+            color: #f8f8f2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #282a36;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-left: 5px solid #ff79c6;
+        }
+        h1 { color: #ff79c6; margin-top: 0; font-size: 24px; }
+        .qa-box {
+            background: #44475a;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #50fa7b;}
+        input, select {
+            width: 95%;
+            padding: 10px;
+            background: #282a36;
+            border: 1px solid #6272a4;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+        button {
+            background: #ff79c6;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover { background: #ff92df; }
+        .terminal-output {
+            background: #000;
+            color: #50fa7b;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+            display: none;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚔️ AMBIENTE DE CONTROL DE CALIDAD (QA SYSTEM)</h1>
+    <p><strong>ALERTA:</strong> Se detectaron inconsistencias en la base de datos emocional. Ejecuta el Plan de Pruebas de Regresión respondiendo los parámetros del entorno:</p>
+    
+    <div class="qa-box">
+        <label>ASSERT 01: ¿En qué mes exacto inició la primera compilación oficial de nuestra relación (mes de aniversario)?</label>
+        <select id="q1">
+            <option value="">-- Selecciona --</option>
+            <option value="enero">Enero</option>
+            <option value="febrero">Febrero</option>
+            <option value="marzo">Marzo</option>
+            <option value="octubre">Octubre</option> 
+        </select>
+    </div>
+
+    <div class="qa-box">
+        <label>ASSERT 02: Escribe la primera palabra o apodo que usamos de manera masiva en el chat de producción (sin espacios):</label>
+        <input type="text" id="q2" placeholder="Ej: miAmor, flaco, osito" autocomplete="off">
+    </div>
+
+    <div class="qa-box">
+        <label>ASSERT 03: ¿Cuántos años de uptime (tiempo de actividad ininterrumpido) cumple este servidor en 2026?</label>
+        <input type="number" id="q3" placeholder="Ingresa el número de años">
+    </div>
+
+    <button onclick="runTestPipeline()">EJECUTAR PIPELINE DE QA</button>
+
+    <div class="terminal-output" id="output"></div>
+</div>
+
+<script>
+    function runTestPipeline() {
+        const ans1 = document.getElementById('q1').value;
+        const ans2 = document.getElementById('q2').value.trim().toLowerCase();
+        const ans3 = document.getElementById('q3').value;
+        const out = document.getElementById('output');
+        
+        out.style.display = 'block';
+        out.innerHTML = "Iniciando test de integración...<br>[RUNNING] RelationalIntegrityTest.js<br>";
+        
+        setTimeout(() => {
+            // Reemplaza aquí las respuestas correctas lógicas
+            // Ejemplo: si el mes es febrero, pon 'febrero'. Si el apodo es 'gordo', pon 'gordo'.
+            const isQ1Valid = (ans1 === 'febrero'); 
+            const isQ2Valid = (ans2 === 'gordo' || ans2 === 'amor'); // Soporta minúsculas
+            const isQ3Valid = (parseInt(ans3) === 9); // 9 años de relación
+
+            if (isQ1Valid && isQ2Valid && isQ3Valid) {
+                out.innerHTML += "<span style='color:#50fa7b;'>[PASS] Assert_01: Mes verificado correctamente.</span><br>";
+                out.innerHTML += "<span style='color:#50fa7b;'>[PASS] Assert_02: Credencial de apodo emparejada.</span><br>";
+                out.innerHTML += "<span style='color:#50fa7b;'>[PASS] Assert_03: Contador de años estable (Uptime: 9 años).</span><br>";
+                out.innerHTML += "--------------------------------------------------------<br>";
+                out.innerHTML += "<span style='color:#ffb86c;'>[SUCCESS] PIPELINE COMPILADO SIN BUGS.</span><br>";
+                out.innerHTML += "CÓDIGO DE DESBLOQUEO DEL JEFE FINAL: <strong style='font-size:20px; color:#fff;'>2026</strong><br>";
+                out.innerHTML += "<i>Usa este código en el candado maestro del cofre central.</i>";
+            } else {
+                out.innerHTML += "<span style='color:#ff5555;'>[FAIL] Error detectado en los parámetros de entrada.</span><br>";
+                out.innerHTML += "<span style='color:#ff5555;'>[STATUS] Proceso abortado. Revisa tu historial de datos en el Libro Maestro.</span>";
+            }
+        }, 1200);
+    }
+</script>
+</body>
+</html>

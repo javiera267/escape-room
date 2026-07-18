@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA COOPERATIVO - LOGIN</title>
+    <style>
+        body {
+            background-color: #0d0e15;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .login-box {
+            border: 2px solid #00ffcc;
+            padding: 30px;
+            box-shadow: 0 0 20px #00ffcc;
+            background: rgba(20, 22, 33, 0.9);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        input {
+            background: #1a1c28;
+            border: 1px solid #00ffcc;
+            color: #fff;
+            padding: 10px;
+            font-size: 16px;
+            width: 80%;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        button {
+            background: #00ffcc;
+            color: #0d0e15;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #fff;
+            box-shadow: 0 0 15px #fff;
+        }
+        .hidden { display: none; }
+        
+        /* Estilo Logro estilo Xbox/Steam */
+        .achievement {
+            position: fixed;
+            top: 20px;
+            right: -350px;
+            background: #111;
+            border: 2px solid #ff007f;
+            color: #fff;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border-radius: 5px;
+            box-shadow: 0 0 15px #ff007f;
+            transition: right 0.5s ease-in-out;
+        }
+        .achievement.show { right: 20px; }
+        .achievement-icon {
+            font-size: 30px;
+            margin-right: 15px;
+        }
+        .video-container iframe {
+            width: 100%;
+            height: 250px;
+            border: 2px solid #ff007f;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box" id="auth-gate">
+        <h2>SISTEMA DE ACCESO</h2>
+        <p>Introduce el código de inicialización para cargar el servidor:</p>
+        <input type="text" id="access-code" placeholder="CÓDIGO SECRETO" autocomplete="off">
+        <br>
+        <button onclick="verifyCode()">CONECTAR</button>
+        <p id="error-msg" style="color: #ff007f; margin-top: 10px; font-size: 14px;"></p>
+    </div>
+
+    <div class="login-box hidden" id="content-hub">
+        <h2>¡CONEXIÓN ESTABLECIDA!</h2>
+        <p>Cargando cinemática de introducción...</p>
+        <div class="video-container">
+            <iframe id="promo-video" src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <p style="color: #fff; font-size: 14px; margin-top: 15px;">
+            <i>Pista física: "Es hora de romper el primer sello. Busca el Pergamino del Lacre Rojo".</i>
+        </p>
+    </div>
+
+    <div class="achievement" id="achievement-pop">
+        <div class="achievement-icon">🏆</div>
+        <div>
+            <strong style="color: #ff007f;">¡Logro Desbloqueado!</strong><br>
+            <span style="font-size: 13px;">Speedrunner de mi corazón</span>
+        </div>
+    </div>
+
+    <script>
+        function verifyCode() {
+            const input = document.getElementById('access-code').value.trim().toUpperCase();
+            const error = document.getElementById('error-msg');
+            
+            // Ofuscación básica con btoa (btoa("SPAWN") = "U1BBV04=")
+            if (btoa(input) === "U1BBV04=") {
+                document.getElementById('auth-gate').classList.add('hidden');
+                document.getElementById('content-hub').classList.remove('hidden');
+                
+                // Carga el video solo si se autentica (pon tu link de YouTube embebido aquí)
+                document.getElementById('promo-video').src = "https://www.youtube.com/embed/TU_ID_DE_VIDEO_OCULTO?autoplay=1";
+                
+                // Dispara el pop-up del logro
+                setTimeout(() => {
+                    const pop = document.getElementById('achievement-pop');
+                    pop.classList.add('show');
+                    // Ocultar después de 4 segundos
+                    setTimeout(() => pop.classList.remove('show'), 4000);
+                }, 1000);
+            } else {
+                error.innerText = "ERROR: Código de acceso no válido en este sector.";
+            }
+        }
+    </script>
+</body>
+</html>

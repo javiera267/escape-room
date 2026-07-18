@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TERMINAL CENTRAL DE RED</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #33ff33;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            margin: 0;
+        }
+        #console {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #050505;
+            border: 1px solid #33ff33;
+            padding: 20px;
+            min-height: 400px;
+            box-shadow: 0 0 15px rgba(51, 255, 51, 0.4);
+        }
+        .line { margin-bottom: 8px; min-height: 18px; }
+        .input-line { display: flex; }
+        .prompt { margin-right: 10px; color: #33ff33; }
+        input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            outline: none;
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div id="console">
+    <div class="line">JAVIERA OS v1.0.9_PROD - CARGANDO KERNEL...</div>
+    <div class="line">ESTADO DEL VÍNCULO INTERNACIONAL: ACTIVO [DISTANCIA DETECTADA]</div>
+    <div class="line">============================================================</div>
+    <div class="line">Para descifrar los datos del Overworld, introduce el STRING_SECRET:</div>
+    <div id="history"></div>
+    <div class="input-line">
+        <span class="prompt">root@heart:~#</span>
+        <input type="text" id="cmd" autofocus onkeydown="handleCommand(event)">
+    </div>
+</div>
+
+<script>
+    const history = document.getElementById('history');
+    
+    function addLine(text, color = '#33ff33') {
+        const div = document.createElement('div');
+        div.className = 'line';
+        div.style.color = color;
+        div.innerHTML = text;
+        history.appendChild(div);
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function handleCommand(e) {
+        if (e.key === 'Enter') {
+            const input = document.getElementById('cmd');
+            const val = input.value.trim().toUpperCase();
+            addLine(`root@heart:~# ${input.value}`, '#fff');
+            input.value = '';
+
+            if (val === '') return;
+
+            if (btoa(val) === "UElOR1VJTk8=") { // PINGUINO en base64
+                addLine("... COMPROBANDO CREDENCIALES DE ACCESO ...");
+                setTimeout(() => {
+                    addLine("[✓] ACCESO CONCEDIDO.", "#33ff33");
+                    addLine("--------------------------------------------------", "#33ff33");
+                    addLine("EXTRAYENDO COORDENADAS DEL PUNTO DE ENCUENTRO SEGURO...", "#00ffcc");
+                    // Aquí puedes setear las coordenadas reales de Ensenada o del lugar significativo
+                    addLine("LATITUD: 31.8667° N", "#fff");
+                    addLine("LONGITUD: 116.5964° W", "#fff"); 
+                    addLine("--------------------------------------------------", "#33ff33");
+                    addLine("<i>Instrucción: Busca estas coordenadas en Google Maps. Usa los últimos dos dígitos enteros de la latitud (.86 -> 86) para el siguiente paso en la caja Fortnite Drop.</i>", "#e6db74");
+                }, 1500);
+            } else {
+                addLine(`ERROR: Comando o Variable "${val}" no reconocida por el sistema de seguridad. Inténtalo de nuevo.`, '#ff0055');
+            }
+        }
+    }
+</script>
+</body>
+</html>
