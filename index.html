@@ -34,7 +34,6 @@
             width: 80%;
             margin-bottom: 20px;
             text-align: center;
-            text-transform: uppercase;
         }
         button {
             background: #00ffcc;
@@ -80,8 +79,8 @@
 
     <div class="login-box" id="auth-gate">
         <h2>SISTEMA DE ACCESO</h2>
-        <p>Introduce el código de inicialización para cargar el servidor:</p>
-        <input type="text" id="access-code" placeholder="CÓDIGO SECRETO" autocomplete="off">
+        <p>Introduce el código numérico (MIN/SEG):</p>
+        <input type="text" id="access-code" placeholder="EJEMPLO: 325" autocomplete="off">
         <br>
         <button onclick="verifyCode()">CONECTAR</button>
         <p id="error-msg" style="color: #ff007f; margin-top: 10px; font-size: 14px;"></p>
@@ -117,11 +116,11 @@
 
     <script>
         function verifyCode() {
-            const input = document.getElementById('access-code').value.trim().toUpperCase();
+            const input = document.getElementById('access-code').value.trim();
             const error = document.getElementById('error-msg');
             
-            // Código: SPAWN
-            if (btoa(input) === "U1BBV04=") {
+            // CAMBIA "325" POR EL CÓDIGO REAL DE TU CANCIÓN
+            if (input === "325") {
                 document.getElementById('auth-gate').classList.add('hidden');
                 document.getElementById('content-hub').classList.remove('hidden');
                 
@@ -134,7 +133,7 @@
                     setTimeout(() => pop.classList.remove('show'), 4000);
                 }, 1000);
             } else {
-                error.innerText = "ERROR: Código de acceso no válido en este sector.";
+                error.innerText = "ERROR: Código numérico incorrecto.";
             }
         }
 
